@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL BURAAK VASAI — Restaurant & Arabian Cuisine</title>
+  <style>
+    :root {
+      --bg: #0f0d0a;
+      --card: #1a1611;
+      --gold: #d4af37;
+      --gold-soft: #e6c96c;
+      --text: #f5efe6;
+      --muted: #b8ab98;
+      --border: #2e261c;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 40px;
+    }
+    header {
+      background: linear-gradient(180deg, #1f1910 0%, #0f0d0a 100%);
+      text-align: center;
+      padding: 40px 20px 30px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0f0d0a;
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .section-title {
+      font-size: 20px;
+      color: var(--gold);
+      border-left: 4px solid var(--gold);
+      padding-left: 10px;
+      margin: 26px 0 14px;
+      letter-spacing: 0.5px;
+    }
+    .sub-title {
+      font-size: 15px;
+      color: var(--gold-soft);
+      margin: 18px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .menu-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .item-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .item-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .item-price {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--gold);
+      background: #221c13;
+      font-weight: 600;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num {
+      text-align: right;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+    .info-row {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+    .info-label {
+      color: var(--gold);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 34px;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) {
+      h1 { font-size: 36px; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="badge">Hotel &amp; Restaurant</div>
+    <h1>AL BURAAK VASAI</h1>
+    <p class="tagline">Authentic Arabian Mandi, Kepsa, Fatayer &amp; Turkish Tandoor Specials in Waliv, Vasai East.</p>
+    <div class="cta-group">
+      <a class="btn btn-primary" href="https://wa.me/918686603838?text=Hello%20AL%20BURAAK%20VASAI%2C%20I%20would%20like%20to%20order%20or%20book%20a%20table." target="_blank">Order on WhatsApp</a>
+      <a class="btn btn-outline" href="tel:+918686603838">Call Now</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- NON VEG GRILL / TANDOOR -->
+    <h2 class="section-title">Non Veg Grill / Tandoor</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><div class="item-name">Chicken Shashlik (Chef Special)</div></div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="item-name">Chicken Seekh (Chef Special)</div></div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Marmara Istanbul Tikka</div>
+          <div class="item-desc">Chicken tikka marinated in mild yoghurt &amp; Turkish spice, roasted in charcoal.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Dajaj Filfil Tikka</div>
+          <div class="item-desc">Boneless chicken marinated in freshly pounded black pepper &amp; white butter.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Peshawari Tikka</div>
+          <div class="item-desc">Boneless tikka in cream, white butter, royal cumin, yoghurt &amp; ginger paste.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Sultani</div>
+          <div class="item-desc">Chicken tikka marinated in mild yoghurt &amp; spicy Turkish brew, charcoal roasted.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Tawook Antaliya Tikka</div>
+          <div class="item-desc">Succulent chicken cubes in cream, cheese, yoghurt &amp; authentic Turkish spices.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Ankara Tikka</div>
+          <div class="item-desc">Chicken cubes marinated in Lebanese sauce cooked in an earth oven.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Turkey Tikka</div>
+          <div class="item-desc">Boneless chicken piece marinated in red sauce &amp; cooked in an earth oven.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Reshmi Tikka</div>
+          <div class="item-desc">Chicken breast in curd, cream, cashewnut, white pepper &amp; royal cumin, clay oven grilled.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Shish Tawook</div>
+          <div class="item-desc">Traditional marinated boneless chicken shish kebab of Turkish cuisine.</div>
+        </div>
+        <div class="item-price">₹689</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Istanbul Kofta</div>
+          <div class="item-desc">Chicken mince marinated in ground spices &amp; grilled in a stone oven.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Chicken Zaitooni Tikka</div>
+          <div class="item-desc">Chicken chunks with hung curd, olive oil, tahini sauce &amp; white pepper.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Istanbul Dajaj Faham (Half / Full)</div>
+          <div class="item-desc">Full grilled chicken marinated in Turkish spices.</div>
+        </div>
+        <div class="item-price">₹559 / ₹899</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Murgh Chapli Kebab</div>
+          <div class="item-desc">Shallow fry chicken ground meat studded with authentic ground spices &amp; coriander.</div>
+        </div>
+        <div class="item-price">₹599</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Murgh Jalandhari Kebab</div>
+          <div class="item-desc">Cubes of chicken marinated in Jalandhari style.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="item-name">Murgh Malai Tikka</div>
+          <div class="item-desc">Chicken chunks with processed cheese, fresh milk malai, green chilli &amp; white pepper.</div>
+        </div>
+        <div class="item-price">₹659</div>
+      </div>
+    </div>
+
+    <!-- AL-BURAAK SPECIAL ARBI -->
+    <h2 class="section-title">Al-Buraak Special Arbi</h2>
+
+    <div class="sub-title">Non Veg Fatayer</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-name">Chicken Fatayer</div><div class="item-price">₹599</div></div>
+      <div class="menu-item"><div class="item-name">Chicken &amp; Cheese Fatayer</div><div class="item-price">₹599</div></div>
+      <div class="menu-item"><div class="item-name">Chicken Mushroom Fatayer</div><div class="item-price">₹599</div></div>
+      <div class="menu-item"><div class="item-name">Lamb Fatayer</div><div class="item-price">₹649</div></div>
+      <div class="menu-item"><div class="item-name">Lamb &amp; Cheese Fatayer</div><div class="item-price">₹649</div></div>
+      <div class="menu-item"><div class="item-name">Lamb Mushroom Fatayer</div><div class="item-price">₹649</div></div>
+      <div class="menu-item"><div class="item-name">Al Buraak Special Fatayer</div><div class="item-price">₹649</div></div>
+    </div>
+
+    <div class="sub-title">Mandi</div>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-name">Dajaj Faham Mandi</div><div class="item-price">₹2399</div></div>
+      <div class="menu-item"><div class="item-name">Dajaj Juicy Mandi</div><div class="item-price">₹2399</div></div>
+      <div class="menu-item"><div class="item-name">Dajaj Fried Mandi</div><div class="item-price">₹2399</div></div>
+      <div class="menu-item"><div class="item-name">Dajaj Choppan Mandi</div><div class="item-price">₹2399</div></div>
+      <div class="menu-item"><div class="item-name">Lamb Juicy Mandi</div><div class="item-price">₹2999</div></div>
+      <div class="menu-item"><div class="item-name">Lamb Fried Mandi</div><div class="item-price">₹2999</div></div>
+      <div class="menu-item"><div class="item-name">Lamb Choppan Mandi</div><div class="item-price">₹2999</div></div>
+    </div>
+
+    <div class="sub-title">Kepsa</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dish</th>
+            <th class="num">Chicken</th>
+            <th class="num">Lamb</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Istanbul Kepsa</td>
+            <td class="num">₹2399</td>
+            <td class="num">₹2999</td>
+          </tr>
+          <tr>
+            <td>Tandoori Kepsa</td>
+            <td class="num">₹2399</td>
+            <td class="num">₹2999</td>
+          </tr>
+          <tr>
+            <td>Arabian Mix Kepsa</td>
+            <td class="num">₹2399</td>
+            <td class="num">₹2999</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- LOCATION & TIMINGS -->
+    <section class="info-card">
+      <div class="info-row">
+        <span class="info-label">Address</span>
+        Unit no.14114, Apex Industrial Complex, Next to Dmart, Opp. Golden Chariot Hotel, Waliv, Golani Naka, Thane, Vasai-Virar, Maharashtra 401208
+      </div>
+      <div class="info-row">
+        <span class="info-label">Timings</span>
+        1:30 PM – 10:00 PM *(Note: please verify exact opening/closing AM/PM before live)*
+      </div>
+      <div class="info-row">
+        <span class="info-label">Phone / WhatsApp</span>
+        <a href="tel:+918686603838" style="color: var(--text); text-decoration: none;">+91 86866 03838</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 AL BURAAK VASAI. All rights reserved.
+  </footer>
+
+</body>
+</html>
